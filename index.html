@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>半馬訓練日誌</title>
+<meta name="claude:search" content="半程馬拉松 11 週訓練課表與每日跑步紀錄。可看今日課表、填寫配速心率、查看完成率與進步圖表，並依目標成績換算配速。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: one phone column, bottom tabs; two columns only for tiles/forms */
+:root{--bg:#f3f6f8;--card:#fff;--ink:#15232d;--mut:#566975;--line:#d8e0e5;--accent:#0b6e8a;--on:#fff;
+--z1:#1d9e75;--z2:#2a78d6;--z3:#7a52c7;--z4:#d9620f;--z5:#d03b4b;--hm:#b58100;--rest:#7b8a93;--s1:#2a78d6;--s2:#eb6834;--warn:#fff1d6;--bad:#fde3e5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161b;--card:#19232a;--ink:#e8eef2;--mut:#9db0bc;--line:#2c3b45;--accent:#4fb6d3;--on:#07222b;--z1:#35c495;--z2:#5b9ff0;--z3:#a98af0;--z4:#f08a3e;--z5:#f06c79;--hm:#e0ac25;--rest:#8a9aa4;--s1:#3987e5;--s2:#d95926;--warn:#3d3218;--bad:#45242a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161b;--card:#19232a;--ink:#e8eef2;--mut:#9db0bc;--line:#2c3b45;--accent:#4fb6d3;--on:#07222b;--z1:#35c495;--z2:#5b9ff0;--z3:#a98af0;--z4:#f08a3e;--z5:#f06c79;--hm:#e0ac25;--rest:#8a9aa4;--s1:#3987e5;--s2:#d95926;--warn:#3d3218;--bad:#45242a;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+main{max-width:640px;margin:0 auto;padding-block:14px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 8px}h3{font-size:15px;margin:12px 0 4px}p{margin:4px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.mut{color:var(--mut);font-size:13px}
+.note{background:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}.note.bad{background:var(--bad)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:14px 0;border-top:3px solid transparent;border-radius:0}
+nav button[aria-current="page"]{color:var(--accent);border-top-color:var(--accent);font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer;min-height:44px}
+button.go{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:700;width:100%}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 10px;min-height:44px}
+label{display:block;font-size:13px;color:var(--mut);min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1;min-width:0}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;color:#fff;font-size:13px;font-weight:700;background:var(--c);white-space:nowrap}
+.today{border-top:8px solid var(--c)}
+.big{font-size:22px;font-weight:800;line-height:1.3}
+dl{display:grid;grid-template-columns:4.5em 1fr;gap:4px 10px;margin:8px 0 0}dt{color:var(--mut);font-size:13px}dd{margin:0;min-width:0}
+.tile b{display:block;font-size:24px;line-height:1.2}
+details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;min-height:36px;font-weight:700}
+.day{display:flex;gap:8px;align-items:center;width:100%;text-align:left;margin-top:6px;border-left:7px solid var(--c)}
+.day span.grow{flex:1;min-width:0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;width:100%;white-space:nowrap}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+td.wrap{white-space:normal;text-align:left;min-width:9em}
+svg{width:100%;height:auto;display:block;touch-action:manipulation}svg text{fill:var(--mut);font-size:11px}
+.read{font-size:13px;min-height:20px;color:var(--ink)}
+.chips button{padding:4px 12px;min-height:36px}.chips button[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;background:var(--c)}
+</style>
+<main id="app"><div class="card">載入中…</div></main>
+<nav id="nav" aria-label="主選單"></nav>
+<script>
+const DATA={"days":[[1,0,"完全休息","—","—","休息／輕度伸展（重訓安排請參考獨立建議）","—","REST"],[1,10,"間歇：5×1K；每組間400m慢跑","工作段 4:15–4:20/km；跑休慢跑","Z5 (164–182 bpm)；不追心率","拉開速度天花板；跑休不站立","組間慢跑小口補水／淡電解質水","W1-TUE"],[1,10,"Z2 有氧跑","依心率控速（參考 5:25–6:00/km）","Z2 (140–146 bpm)","嚴控 Z2，避免後半段漂入 Z3","—","EASY"],[1,12,"閾值：3×2K；組間1K慢跑","工作段 4:26–4:30/km；跑休慢跑","Z4 (155–162 bpm)；貼近 LT","踩穩 LT 邊緣，建立速度耐受","組間慢跑小口補水／淡電解質水","W1-THU"],[1,7,"Z1 恢復跑","5:45–6:20/km（可更慢）","Z1 (≤139 bpm)","若疲勞高可縮短或休息","—","REC"],[1,6,"Z2 輕鬆有氧跑","依心率控速（參考 5:25–6:00/km）","Z2 (140–146 bpm)","不加速、不追配速","—","EASY"],[1,15,"長距離有氧","依心率控速（自然輕鬆）","Z2 (140–146 bpm)；上緣149","全程有氧，不做後段加速","45 分補 1 包能量膠 + 1 顆電解質膠囊配水","LONG"],[2,0,"完全休息","—","—","休息／輕度活動","—","REST"],[2,11,"間歇：6×800m；每組間400m慢跑","工作段 4:10–4:16/km；跑休慢跑","Z5 (164–182 bpm)；不追心率","速度儲備課；動作俐落不僵硬","組間慢跑小口補水／淡電解質水","W2-TUE"],[2,10,"Z2 有氧跑","依心率控速（參考 5:25–6:00/km）","Z2 (140–146 bpm)","心率優先，嚴守 Z2","—","EASY"],[2,12,"閾值：2×3K；組間1K慢跑","工作段 4:25–4:29/km；跑休慢跑","Z4 (155–162 bpm)；8–8.5分力","LT 推進核心；後組不掉速","組間慢跑小口補水／淡電解質水","W2-THU"],[2,7,"Z1 恢復跑","5:45–6:20/km（可更慢）","Z1 (≤139 bpm)","腿部疲勞高時放慢","—","REC"],[2,6,"Z2 輕鬆有氧跑","依心率控速（參考 5:25–6:00/km）","Z2 (140–146 bpm)","輕鬆完成","—","EASY"],[2,20,"長距離有氧","依心率控速（自然輕鬆）","Z2 (140–146 bpm)；後段≤150","全程有氧","每 35–40 分 1 膠（共 2 包）+ 每小時 1 顆電解質膠囊","LONG"],[3,0,"完全休息","—","—","休息／輕度活動","—","REST"],[3,12,"間歇：6×1K；每組間400m慢跑","工作段 4:12–4:18/km；跑休慢跑","Z5 (164–182 bpm)；不追心率","含暖身、跑休、收操","組間慢跑補水／淡電解質水","W3-TUE"],[3,10,"Z2 有氧跑","依心率控速（參考 5:25–6:00/km）","Z2 (140–146 bpm)","心率優先，穩定配速","—","EASY"],[3,13,"閾值：2×4K；組間1K慢跑","工作段 4:24–4:29/km；跑休慢跑","Z4 (155–163 bpm)；爆表微放","長段 LT 推進；抗酸耐受","組間慢跑補水＋練習吞嚥 1 小包膠","W3-THU"],[3,7,"Z1 恢復跑","5:45–6:20/km（可更慢）","Z1 (≤139 bpm)","恢復優先","—","REC"],[3,6,"Z2 輕鬆有氧跑","依心率控速（參考 5:25–6:00/km）","Z2 (140–146 bpm)","輕鬆完成","—","EASY"],[3,22,"長距離有氧","依心率控速（自然輕鬆）","Z2 (140–146 bpm)；後段≤152","全程控制心率，累積有氧耐力","腸胃測試：每 35 分 1 膠（共 3 包）+ 膠囊分開補（65g 碳水/hr）","LONG"],[4,0,"完全休息","—","—","恢復週：徹底休息","—","REST"],[4,8,"輕量間歇：6×400m；組間200m慢跑","工作段 4:10–4:16/km；跑休慢跑","不追心率（體感俐落）","恢復週：維持步頻與彈性","組間慢跑小口補水即可","W4-TUE"],[4,8,"Z2 有氧跑","依心率控速","Z2 (140–146 bpm)","心率優先","—","EASY"],[4,9,"輕專項節奏：2×8分鐘；組間3分鐘慢跑","工作段 4:30–4:33/km；跑休慢跑","Z3–Z4 下緣 (150–156 bpm)","恢復週：維持目標配速感不累","組間慢跑小口補水即可","W4-THU"],[4,6,"Z1 恢復跑","5:45–6:20/km（可更慢）","Z1 (≤139 bpm)","若疲勞未退可改休息","—","REC"],[4,6,"Z2 輕鬆有氧跑","依心率控速","Z2 (140–146 bpm)","不加速","—","EASY"],[4,15,"長距離有氧","依心率控速","Z2 (140–146 bpm)","純有氧，吸收前三週強度","45–50 分補 1 包能量膠 + 1 顆電解質膠囊","LONG"],[5,0,"完全休息","—","—","休息","—","REST"],[5,11,"間歇：5×1,200m；組間400m慢跑","工作段 4:12–4:18/km；跑休慢跑","Z5 (164–182 bpm)；不追心率","較長間歇，拉高 VO2max 持續力","組間慢跑小口補水／淡電解質水","W5-TUE"],[5,9,"Z2 有氧跑","依心率控速","Z2 (140–146 bpm)","心率優先","—","EASY"],[5,12,"閾值：3×2K；組間1K慢跑","工作段 4:24–4:28/km；跑休慢跑","Z4 (155–163 bpm)；微超 LT","建立 4:24–4:28/km 舒適感","組間慢跑補水／淡電解質水","W5-THU"],[5,7,"Z1 恢復跑","5:45–6:20/km（可更慢）","Z1 (≤139 bpm)","恢復優先","—","REC"],[5,6,"Z2 輕鬆有氧跑","依心率控速","Z2 (140–146 bpm)","不加速","—","EASY"],[5,19,"長距離有氧","依心率控速","Z2 (140–146 bpm)；後段≤150","穩定有氧，不追配速","每 35–40 分 1 膠（共 2 包）+ 1 顆電解質膠囊","LONG"],[6,0,"完全休息","—","—","休息","—","REST"],[6,12,"間歇：6×1K；每組間400m慢跑","工作段 4:10–4:15/km；跑休慢跑","Z5 (164–182 bpm)；不追心率","最高速度儲備刺激","組間慢跑補水／淡電解質水","W6-TUE"],[6,9,"Z2 有氧跑","依心率控速","Z2 (140–146 bpm)","心率優先","—","EASY"],[6,13,"閾值／專項：2×4K；組間1K慢跑","工作段 4:25–4:29/km；跑休慢跑","Z4 (155–163 bpm)；觀察漂移","穩定踩在 LT 上緣，體感 8.5 分力","組間慢跑試 1 包能量膠練習高速吞嚥 + 水","W6-THU"],[6,7,"Z1 恢復跑","5:45–6:20/km（可更慢）","Z1 (≤139 bpm)","恢復優先","—","REC"],[6,6,"Z2 輕鬆有氧跑","依心率控速","Z2 (140–146 bpm)","不加速","—","EASY"],[6,21,"長距離有氧","依心率控速","Z2 (140–146 bpm)；後段≤152","全程有氧","比賽模擬：每 30–35 分 1 膠（共 3 包）+ 膠囊分開補（65–70g 碳水/hr）","LONG"],[7,0,"完全休息","—","—","休息","—","REST"],[7,13,"間歇：5×1,600m；組間400m慢跑","工作段 4:15–4:20/km；跑休慢跑","Z5 (164–182 bpm)；不追心率","長間歇；檢視 LT 推進幅度","組間慢跑補水／淡電解質水","W7-TUE"],[7,9,"Z2 有氧跑","依心率控速","Z2 (140–146 bpm)","心率優先","—","EASY"],[7,13,"半馬專項：3×3K；組間1K慢跑","工作段 4:25–4:30/km；跑休慢跑","Z4 (155–162 bpm)；8–8.5分力","高峰關鍵課：確認 4:30/km 已有餘裕","跑中練習比賽用膠 1 包 + 水","W7-THU"],[7,7,"Z1 恢復跑","5:45–6:20/km（可更慢）","Z1 (≤139 bpm)","恢復優先","—","REC"],[7,6,"Z2 輕鬆有氧跑","依心率控速","Z2 (140–146 bpm)","不加速","—","EASY"],[7,24,"長距離：前19K Z2＋末5K Z3穩健","前段依Z2；末段 4:50–5:10/km","前Z2 (140–146)；末Z3 (147–154)","高峰長跑；若超過154取消末段加速","全套比賽演練：每 30–35 分 1 膠（共 3–4 包）+ 膠囊分開補（鈉 600mg/hr）","LONG"],[8,0,"完全休息","—","—","恢復週：徹底休息吸收高峰週","—","REST"],[8,9,"輕量間歇：5×600m；組間300m慢跑","工作段 4:10–4:16/km；跑休慢跑","不追心率（體感輕快）","恢復週：保持速度感與彈性","組間慢跑小口補水即可","W8-TUE"],[8,8,"Z2 有氧跑","依心率控速","Z2 (140–146 bpm)","心率優先","—","EASY"],[8,9,"輕專項節奏：2×10分鐘；組間3分鐘慢跑","工作段 4:30–4:33/km；跑休慢跑","Z3–Z4 下緣 (150–156 bpm)","恢復週刺激，不堆積疲勞","組間慢跑小口補水即可","W8-THU"],[8,6,"Z1 恢復跑","5:45–6:20/km（可更慢）","Z1 (≤139 bpm)","若疲勞未退可改休息","—","REC"],[8,6,"Z2 輕鬆有氧跑","依心率控速","Z2 (140–146 bpm)","不加速","—","EASY"],[8,15,"長距離有氧","依心率控速","Z2 (140–146 bpm)","純有氧，徹底消除 W7 疲勞","45–50 分補 1 包能量膠 + 1 顆電解質膠囊","LONG"],[9,0,"完全休息","—","—","休息","—","REST"],[9,10,"間歇：5×1K；組間400m慢跑","工作段 4:12–4:18/km；跑休慢跑","Z5 (164–182 bpm)；不追心率","維持 VO2max 刺激與步頻彈性","組間慢跑小口補水／淡電解質水","W9-TUE"],[9,8,"Z2 有氧跑","依心率控速","Z2 (140–146 bpm)","心率優先","—","EASY"],[9,13,"半馬專項：連續 8K","工作段 4:27–4:30/km","Z4 (155–161 bpm)；目標 8–8.5 分力","賽前大檢核：確認 9 分力內穩控 8K","跑中 4K–5K 處補 1 包膠練習比賽節奏 + 水","W9-THU"],[9,6,"Z1 恢復跑","5:45–6:20/km（可更慢）","Z1 (≤139 bpm)","恢復優先","—","REC"],[9,5,"Z2 輕鬆有氧跑","依心率控速","Z2 (140–146 bpm)","不加速","—","EASY"],[9,18,"長距離有氧（末3K Z3）","前段依Z2；末3K 4:50–5:10/km","前Z2 (140–146)；末Z3 (147–154)","維持長距離腳感與後段穩定性","每 35–40 分 1 膠（共 2 包）+ 1 顆電解質膠囊","LONG"],[10,0,"完全休息","—","—","減量開始，充分放鬆","—","REST"],[10,9,"輕量間歇：4×1K；組間400m慢跑","工作段 4:12–4:18/km；跑休慢跑","Z5 邊緣；不追心率","保持神經銳利度，總量降低","組間慢跑小口補水即可","W10-TUE"],[10,8,"Z2 有氧跑","依心率控速","Z2 (140–146 bpm)","心率優先","—","EASY"],[10,10,"半馬專項：連續 5K","工作段 4:27–4:30/km","Z4 下緣 (155–160 bpm)；8 分力","最終配速感確認，不累積疲勞","跑中 2.5–3K 處補 1 小包膠測試","W10-THU"],[10,5,"Z1 恢復跑","5:45–6:20/km（可更慢）","Z1 (≤139 bpm)","恢復優先","—","REC"],[10,5,"Z2 輕鬆有氧跑","依心率控速","Z2 (140–146 bpm)","不加速","—","EASY"],[10,14,"長距離有氧","依心率控速","Z2 (140–146 bpm)","純有氧，維持腳感不累","45 分補 1 包能量膠 + 1 顆電解質膠囊","LONG"],[11,0,"完全休息","—","—","賽週減量：完全休息","—","REST"],[11,7,"輕量專項：3×1K；組間400m慢跑","工作段 4:27–4:30/km；跑休慢跑","不追心率（體感輕鬆）","喚醒比賽配速感，絕不催快","組間慢跑小口補水即可","W11-TUE"],[11,6,"Z2 有氧跑","依心率控速","Z2 (140–146 bpm)","心率優先","—","EASY"],[11,5,"輕鬆跑＋4×100m漸速跑","輕鬆段 Z1–Z2；漸速輕快","Z1–Z2 (≤146 bpm)","保持神經活性與步頻，不衝刺","—","W11-THU"],[11,0,"完全休息","—","—","伸展與放鬆，提早休息","—","REST"],[11,4,"賽前輕鬆抖腿跑","5:45–6:20/km（自然輕鬆）","Z1 (≤139 bpm)","確認裝備、補給與號碼布","—","REC"],[11,21.1,"【比賽日】國家地理半程馬拉松","前5K 4:30–4:33｜中段 4:28–4:30｜末5K 4:24–4:27","前段 Z4 下緣(155–158)；末段 160–163","負分割 9 分力穩健破 Sub 95","7K／14K 各 1 包能量膠（配開水）＋視出汗分開補 1–2 顆電解質膠囊","RACE"]],"gar":{"W1-TUE":["5×1K 間歇","暖身 2K；5組：1K @4:15–4:20 + 400m慢跑恢復（末組免）；收操約2K，總計約10K。","Z5 (164–182 bpm)"],"W1-THU":["3×2K 閾值","暖身 2K；3組：2K @4:26–4:30/km + 1K慢跑恢復（末組免）；收操約2K，總計約12K。","Z4 (155–162 bpm)"],"W2-TUE":["6×800m 間歇","暖身 2K；6組：800m @4:10–4:16 + 400m慢跑恢復（末組免）；收操約2.2K，總計約11K。","Z5 (164–182 bpm)"],"W2-THU":["2×3K 閾值","暖身 2K；2組：3K @4:25–4:29/km + 1K慢跑恢復；收操約2K，總計約12K。","Z4 (155–162 bpm)"],"W3-TUE":["6×1K 間歇","暖身 2K；6組：1K @4:12–4:18 + 400m慢跑恢復（末組免）；收操約2K，總計約12K。","Z5 (164–182 bpm)"],"W3-THU":["2×4K 閾值","暖身 2K；2組：4K @4:24–4:29/km + 1K慢跑恢復；收操約2K，總計約13K。","Z4 (155–163 bpm)"],"W4-TUE":["6×400m 輕量間歇","暖身 2K；6組：400m @4:10–4:16 + 200m慢跑恢復（末組免）；收操約2.6K，總計約8K。","恢復週 VO2max"],"W4-THU":["2×8分鐘輕專項","暖身 2K；2組：8分鐘 @4:30–4:33/km + 3分鐘慢跑恢復；收操至總計約9K。","Z3–Z4 下緣 (150–156)"],"W5-TUE":["5×1,200m 間歇","暖身 2K；5組：1,200m @4:12–4:18 + 400m慢跑恢復（末組免）；收操約1.4K，總計約11K。","Z5 (164–182 bpm)"],"W5-THU":["3×2K 閾值","暖身 2K；3組：2K @4:24–4:28/km + 1K慢跑恢復（末組免）；收操約2K，總計約12K。","Z4 (155–163 bpm)"],"W6-TUE":["6×1K 間歇","暖身 2K；6組：1K @4:10–4:15 + 400m慢跑恢復（末組免）；收操約2K，總計約12K。","Z5 (164–182 bpm)"],"W6-THU":["2×4K 閾值","暖身 2K；2組：4K @4:25–4:29/km + 1K慢跑恢復；收操約2K，總計約13K。","Z4 (155–163 bpm)"],"W7-TUE":["5×1,600m 間歇","暖身 2K；5組：1,600m @4:15–4:20 + 400m慢跑恢復（末組免）；收操約1.4K，總計約13K。","Z5 (164–182 bpm)"],"W7-THU":["3×3K 半馬專項","暖身 2K；3組：3K @4:25–4:30/km + 1K慢跑恢復（末組免）；收操約2K，總計約13K。","Z4 (155–162 bpm)"],"W8-TUE":["5×600m 輕量間歇","暖身 2K；5組：600m @4:10–4:16 + 300m慢跑恢復（末組免）；收操約2.8K，總計約9K。","恢復週 VO2max"],"W8-THU":["2×10分鐘輕專項","暖身 2K；2組：10分鐘 @4:30–4:33/km + 3分鐘慢跑恢復；收操至總計約9K。","Z3–Z4 下緣 (150–156)"],"W9-TUE":["5×1K 間歇","暖身 2K；5組：1K @4:12–4:18 + 400m慢跑恢復（末組免）；收操約1.4K，總計約10K。","Z5 (164–182 bpm)"],"W9-THU":["連續8K 半馬專項","暖身 2K；連續 8K @4:27–4:30/km；收操約3K，總計約13K。","Z4 (155–161 bpm)"],"W10-TUE":["4×1K 間歇","暖身 2K；4組：1K @4:12–4:18 + 400m慢跑恢復（末組免）；收操約1.8K，總計約9K。","Z5 銳利度維持"],"W10-THU":["連續5K 半馬專項","暖身 2K；連續 5K @4:27–4:30/km；收操約3K，總計約10K。","Z4 下緣 (155–160)"],"W11-TUE":["3×1K 目標配速","暖身 2K；3組：1K @4:27–4:30 + 400m慢跑恢復（末組免）；收操約1.2K，總計約7K。","賽週喚醒"],"W11-THU":["輕鬆跑＋4×100m漸速","暖身慢跑 3K；4組：100m輕快漸速 + 100m慢走/慢跑恢復；收操約1.2K，總計約5K。","Z1–Z2 神經活性"]},"weeks":["基礎累積期（60 km）","基礎累積期（66 km）","累積高峰週（70 km）","恢復吸收週（減量至 52 km）","專項強化期（64 km）","專項強化期（68 km）","高峰專項週（72 km，含 24K）","恢復吸收週（減量至 53 km）","專項巔峰週（60 km，連續 8K）","半減量微調週（51 km，連續 5K）","比賽減量週（43.1 km，3/14國家地理）"]};
+const DEF={lthr:"",ltPace:"",maxhr:"",power:"",goal:"",race:"2027-03-14",weekly:"",long:"",curHalf:""};
+const isSet=()=>!!(+S.lthr&&pace(S.ltPace)&&+S.maxhr&&hms(S.goal)&&S.weekly!=="");
+let S={...DEF},L={},db=null,col=null,dl=null,tab="today",sel=null,dirty=false,aero="EASY",qual="TUE",msg="",syncNote="",ready=false,openW=null;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
+const iso=d=>d.toISOString().slice(0,10);
+const addD=(s,n)=>{const d=new Date(s+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/864e5);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const md=s=>+s.slice(5,7)+"/"+ +s.slice(8);
+const wd=s=>"日一二三四五六"[new Date(s+"T00:00:00Z").getUTCDay()];
+function pace(v){v=String(v??"").trim().replace("：",":");let m=v.match(/^(\d{1,2})[:'](\d\d)$/)||v.match(/^(\d{1,2})(\d\d)$/);return m&&+m[2]<60?+m[1]*60+ +m[2]:null}
+const fp=s=>{s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function hms(v){const a=String(v??"").trim().split(/[:：]/).map(Number);if(a.length<2||a.some(x=>!isFinite(x)))return null;return a.length==3?a[0]*3600+a[1]*60+a[2]:(a[0]<4?a[0]*3600+a[1]*60:a[0]*60+a[1])}
+
+/* ---------- conversion ---------- */
+function factors(){const g=hms(S.goal)||5699,lt=pace(S.ltPace)||269,w=+S.weekly||0;
+return{goal:(g/21.0975)/(5699/21.0975),easy:lt/269,vol:w>=50?1:Math.max(.55,Math.min(.85,w/60)),blocked:w<30,lthr:+S.lthr||164,gp:g/21.0975,lt}}
+function hrv(n,F){const r=F.lthr/161;if(n===182)return +S.maxhr||182;if(n===139)return Math.floor(139*r);if([140,147,155,164].includes(n))return hrv(n-1,F)+1;return Math.round(n*r)}
+const convHR=(t,F)=>String(t).replace(/(?<![\d,:])(1[3-8]\d)(?![\d,])(?!\s*(m|公尺))/g,(m,n)=>hrv(+n,F));
+const convPace=(t,F)=>String(t).replace(/(\d):(\d\d)/g,(m,a,b)=>{const s=+a*60+ +b;return fp(s*(s<285?F.goal:F.easy))});
+function reps(t,F){if(F.vol>=1)return t;return t.replace(/(\d+)(×(?!100m)|組：)/g,(m,n,x)=>Math.max(2,Math.round(n*F.vol))+x).replace(/連續 ?(\d+)K/g,(m,n)=>"連續 "+Math.round(n*F.vol)+"K")}
+const KIND={TUE:["間歇","--z5"],THU:["閾值","--z4"],HM:["半馬專項","--hm"],EASY:["有氧","--z2"],LONG:["長距離","--z3"],REC:["恢復","--z1"],REST:["休息","--rest"],RACE:["比賽","--hm"],STR:["輕鬆＋漸速","--z2"]};
+let PLAN=[],F;
+function build(){F=factors();const start=addD(S.race,-76);
+PLAN=DATA.days.map((d,i)=>{let[w,km,text,pc,hr,focus,fuel,code]=d;let slot=code.endsWith("TUE")?"TUE":code.endsWith("THU")?"THU":code;
+let kind=slot;if(code==="W11-THU")kind="STR";else if(slot==="THU"&&text.includes("專項"))kind="HM";
+const q=slot==="TUE"||slot==="THU";if(slot!=="RACE"&&F.vol<1)km=Math.round(km*F.vol*2)/2;
+if(q)text=reps(text,F);
+let g=DATA.gar[code]?[...DATA.gar[code]]:null;
+if(g){g[0]=reps(g[0],F);g[1]=convPace(reps(g[1],F),F);g[2]=convHR(g[2],F);if(F.vol<1)g[1]=g[1].replace(/總計約[\d.]+K/,"總量約"+km+"K");if(code==="W3-THU"||code==="W6-THU")g[1]+="（最後一組後不做 1K 慢跑）"}
+return{i,w,km,text,pc:convPace(pc,F),hr:convHR(hr,F),focus:convHR(focus,F),fuel,code,slot,kind,g,date:addD(start,i),base:d}})}
+const col_=k=>`var(${KIND[k][1]})`;
+const tag=k=>`<span class="tag" style="--c:${col_(k)}">${KIND[k][0]}</span>`;
+const log=d=>L[d.date]||{};
+const isDone=d=>{const l=log(d);return l.status!=="skip"&&(l.status==="done"||l.status==="part"||!!num(l.km))};
+const runs=d=>d.km>0;
+function lpace(d){const l=log(d);let p=pace(l.pace);if(!p&&d.slot!=="TUE"&&d.slot!=="THU"&&num(l.km)&&num(l.min))p=l.min*60/l.km;return p}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const vals=(ds,k)=>ds.map(d=>num(log(d)[k])).filter(x=>x!=null);
+function sum(ds){const t=today(),due=ds.filter(d=>runs(d)&&(d.date<t||(d.date===t&&isDone(d))));
+return{plan:ds.reduce((a,d)=>a+d.km,0),km:ds.reduce((a,d)=>a+(num(log(d).km)||0),0),due:due.length,done:due.filter(isDone).length,dueKm:due.reduce((a,d)=>a+d.km,0),
+hr:avg(vals(ds.filter(d=>["EASY","LONG","REC"].includes(d.slot)),"hr")),rpe:avg(vals(ds,"rpe")),sleep:avg(vals(ds,"sleep")),q:ds.filter(d=>(d.slot==="TUE"||d.slot==="THU")&&isDone(d)).length}}
+const pct=(a,b)=>b?Math.round(a/b*100)+"%":"—";
+const f1=v=>v==null?"—":(Math.round(v*10)/10).toString();
+function curDay(){const t=today();return Math.max(0,Math.min(76,diff(t,PLAN[0].date)))}
+function painNote(){const t=today();const hit=PLAN.filter(d=>diff(t,d.date)>=0&&diff(t,d.date)<7&&["ham","calf","hip"].some(k=>log(d)[k]==="痛"));
+return hit.length?`<div class="note bad"><b>⚠ 近 7 天有疼痛紀錄</b>（${hit.map(d=>md(d.date)).join("、")}）。請優先降速或休息，持續不適請就醫。</div>`:""}
+function warns(){const a=[];if(F.blocked)a.push("目前週跑量低於 30 km，不建議使用這份課表。請先打基礎到 30 km 以上。");
+else if(F.vol<1)a.push(`依目前週跑量，里程與組數已縮減為約 ${Math.round(F.vol*100)}%。`);
+if(F.gp<F.lt*.995)a.push("目標配速比你的閾值配速還快，受傷風險高，建議調慢目標。");
+const c=hms(S.curHalf);if(c&&(hms(S.goal)||0)<c*.95)a.push("目標比目前半馬成績快超過 5%，建議分階段達成。");
+if(+S.long<15)a.push("最長跑距離未達 15K，長距離請循序增加。");
+if(wd(S.race)!=="日")a.push("比賽日不是週日，課表會整體平移，請自行確認訓練日。");return a}
+
+/* ---------- views ---------- */
+const need=()=>`<h1>半馬訓練日誌</h1><div class="card"><h2>第一步：填你的資料</h2><p>課表的配速和心率會依你的數據換算。填好後才會顯示課表。</p><p><button class="go" data-tab="set">前往設定</button></p></div>`;
+function vToday(){if(!isSet())return need();const d=PLAN[sel],l=log(d),t=today(),left=diff(S.race,t);
+const opt=(k,o)=>`<select name="${k}" id="f-${k}">${o.map(([v,n])=>`<option value="${v}"${String(l[k]??"")===v?" selected":""}>${n}</option>`).join("")}</select>`;
+const inp=(k,label,ph,mode="decimal")=>`<label>${label}<input name="${k}" id="f-${k}" inputmode="${mode}" placeholder="${ph}" value="${esc(l[k])}"></label>`;
+const body=[["","—"],["正常","🟢 正常"],["緊","🟡 緊繃"],["痛","🔴 疼痛"]];const q=d.slot==="TUE"||d.slot==="THU";
+let h=`<div class="row"><h1 class="grow">半馬訓練日誌</h1><span class="mut">${left>0?"距比賽 <b>"+left+"</b> 天":left===0?"比賽日，加油！":"賽事已結束"}</span></div>`;
+if(!Object.keys(L).length)h+=`<div class="card"><h2>三步驟開始</h2><p>① 看下面今天的課表<br>② 跑完填紀錄，按「儲存紀錄」<br>③ 到「統計」看完成率與進步</p><p class="mut">別人使用時，請先到「設定」改成自己的數據。完整教學在「說明」。</p></div>`;
+if(t<PLAN[0].date)h+=`<div class="note">課表 ${md(PLAN[0].date)} 開始，以下先預覽。</div>`;
+h+=painNote()+(F.blocked?`<div class="note bad">${esc(warns()[0])}</div>`:"");
+h+=`<div class="row"><button data-go="${sel-1}" ${sel?"":"disabled"} aria-label="前一天">‹ 前一天</button><span class="grow" style="text-align:center"><b>${md(d.date)}（${wd(d.date)}）</b><br><span class="mut">第 ${d.w} 週${d.date===t?"・今天":""}</span></span><button data-go="${sel+1}" ${sel<76?"":"disabled"} aria-label="後一天">後一天 ›</button></div>`;
+if(F.blocked)return h;
+h+=`<div class="card today" style="--c:${col_(d.kind)}">${tag(d.kind)} <span class="mut">${d.km?d.km+" km":""}</span><div class="big">${esc(d.text)}</div>
+<dl><dt>配速</dt><dd><b>${esc(d.pc)}</b></dd><dt>心率</dt><dd><b>${esc(d.hr)}</b></dd><dt>重點</dt><dd>${esc(d.focus)}</dd><dt>補給</dt><dd>${esc(d.fuel)}</dd></dl>
+${d.g?`<details><summary>⌚ Garmin 逐組設定</summary><p>${esc(d.g[1])}</p><p class="mut">${esc(d.g[2])}</p></details>`:""}</div>`;
+h+=`<form class="card" id="form"><h2>訓練紀錄</h2>${q?`<p class="note">品質課：公里填<b>整趟總距離</b>，配速和心率填<b>主課表平均</b>。</p>`:d.km?`<p class="mut">全部填整趟數據。配速留空會用公里與時間自動計算。</p>`:`<p class="mut">休息日可只記睡眠與身體狀態。</p>`}
+<div class="grid"><label class="wide">完成狀態${opt("status",[["","自動（有填公里即完成）"],["done","✅ 完成"],["part","◐ 部分完成"],["skip","✖ 未完成"]])}</label>
+${inp("km","實際公里",d.km||"")}${inp("min","時間（分鐘）","例 58")}
+${inp("pace",q?"主課表配速":"平均配速","例 425 = 4:25","numeric")}${inp("hr",q?"主課表心率":"平均心率","bpm","numeric")}
+${inp("max","最高心率","bpm","numeric")}${inp("load","Garmin 訓練負荷","","numeric")}
+<label>RPE 體感 1–10${opt("rpe",[["","—"],...[1,2,3,4,5,6,7,8,9,10].map(n=>[""+n,""+n])])}</label>${inp("sleep","睡眠（小時）","例 7.5")}
+<label>腿後側${opt("ham",body)}</label><label>小腿／韌帶${opt("calf",body)}</label><label>髖／鼠蹊${opt("hip",body)}</label>${inp("temp","氣溫 °C","選填","text")}
+<label class="wide">備註（恢復、補給感受）<textarea name="note" id="f-note" rows="2">${esc(l.note)}</textarea></label>
+<div class="wide"><button class="go">儲存紀錄</button><p role="status" id="msg">${esc(msg)}</p></div></div></form>`;
+return h}
+function vPlan(){if(!isSet())return need();if(F.blocked)return`<h1>11 週課表</h1><div class="note bad">${esc(warns()[0])}</div>`;const t=today();if(openW==null)openW=PLAN[curDay()].w;
+let h=`<h1>11 週課表</h1><div class="card mut">${["TUE","THU","HM","EASY","LONG","REC","REST"].map(tag).join(" ")}<p>✅ 完成　◐ 部分　✖ 未完成或漏跑。點任一天可查看與填寫。</p></div>`;
+for(let w=1;w<=11;w++){const ds=PLAN.filter(d=>d.w===w),s=sum(ds);
+h+=`<div class="card"><details data-w="${w}" ${openW===w?"open":""} style="border:0"><summary>第 ${w} 週・${f1(s.plan)} km <span class="mut">${md(ds[0].date)}–${md(ds[6].date)}・完成 ${pct(s.done,s.due)}</span></summary><p class="mut">${esc(F.vol<1||w===0?"":DATA.weeks[w-1])}</p>`+
+ds.map(d=>{const l=log(d),m=l.status==="part"?"◐":isDone(d)?"✅":(l.status==="skip"||(runs(d)&&d.date<t))?"✖":"";
+return`<button class="day" data-go="${d.i}" data-tab="today" style="--c:${col_(d.kind)}"><span class="mut">${md(d.date)}<br>週${wd(d.date)}</span><span class="grow">${esc(d.text)}<br><span class="mut">${KIND[d.kind][0]}${d.km?"・"+d.km+" km":""}</span></span><span>${m}</span></button>`}).join("")+`</details></div>`}
+return h}
+/* ---------- charts ---------- */
+function line(pts,{fmt,invert,color="var(--s1)",label}){
+if(!pts.length)return`<h3>${label}</h3><p class="mut">資料累積中，填寫紀錄後會出現。</p>`;
+const W=340,H=130,l=42,r=10,ys=pts.map(p=>p.y);let a=Math.min(...ys),b=Math.max(...ys);const pad=(b-a)*.15||b*.03||1;a-=pad;b+=pad;
+const X=p=>pts.length<2?(l+W-r)/2:l+(p.x-pts[0].x)/(pts.at(-1).x-pts[0].x||1)*(W-l-r);
+const Y=v=>{const k=(v-a)/(b-a);return 10+(invert?k:1-k)*(H-34)};
+return`<h3>${label}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${[a+pad,b-pad].map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="0" y="${Y(v)+4}">${fmt(v)}</text>`).join("")}
+<polyline fill="none" stroke="${color}" stroke-width="2" points="${pts.map(p=>X(p)+","+Y(p.y)).join(" ")}"/>${pts.map(p=>`<circle cx="${X(p)}" cy="${Y(p.y)}" r="4.5" fill="${color}" stroke="var(--card)" stroke-width="2"/><circle cx="${X(p)}" cy="${Y(p.y)}" r="13" fill="transparent" data-tip="${esc(p.tip)}"/>`).join("")}
+<text x="${l}" y="${H-6}">${pts[0].l}</text>${pts.length>1?`<text x="${W-r}" y="${H-6}" text-anchor="end">${pts.at(-1).l}</text>`:""}</svg><div class="read">最新：${esc(pts.at(-1).tip)}</div>`}
+function bars(rows,label){const W=340,H=150,max=Math.max(...rows.map(r=>Math.max(r.plan,r.km)),1),Y=v=>125-v/max*110;
+return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${[0,.5,1].map(k=>`<line x1="28" x2="${W}" y1="${Y(max*k)}" y2="${Y(max*k)}" stroke="var(--line)"/><text x="0" y="${Y(max*k)+4}">${Math.round(max*k)}</text>`).join("")}
+${rows.map((r,i)=>{const x=32+i*28;const bar=(dx,v,c)=>v?`<rect x="${x+dx}" y="${Y(v)}" width="10" height="${125-Y(v)}" rx="3" fill="${c}"/>`:"";return bar(0,r.plan,"var(--rest)")+bar(12,r.km,"var(--s1)")+`<text x="${x+11}" y="142" text-anchor="middle">W${i+1}</text><rect x="${x-2}" y="10" width="26" height="135" fill="transparent" data-tip="${esc(r.tip)}"/>`}).join("")}</svg><div class="read">點長條看數字</div>`}
+function trend(a,better,name,unit){if(a.length<4)return`資料累積中：${name}需要至少 4 次紀錄才能比較。`;const n=Math.min(3,Math.floor(a.length/2)),x=avg(a.slice(-2*n,-n)),y=avg(a.slice(-n)),p=(y-x)/x*100*better;
+return`最近 ${n} 次比前 ${n} 次，${name}${Math.abs(p)<.5?"持平":p>0?"進步 "+p.toFixed(1)+"%":"退步 "+(-p).toFixed(1)+"%"}。`}
+const series=(ds,f,fmt)=>ds.map(d=>{const y=f(d);return y==null?null:{x:d.i,y,l:md(d.date),tip:`${md(d.date)} ${fmt(y)}`}}).filter(Boolean);
+const chips=(attr,list,cur)=>`<div class="row chips">${list.map(([k,n])=>`<button data-${attr}="${k}" aria-pressed="${k===cur}">${n}</button>`).join("")}</div>`;
+const EF=d=>{const p=lpace(d),h=num(log(d).hr);return p&&h?60000/p/h:null};
+function qwork(ds){let q=0;ds.forEach(d=>{const t=d.text;let m;if(d.slot==="RACE")return;
+if(m=t.match(/(\d+)×([\d,]+)(K|m|分鐘)/)){const v=+m[2].replace(/,/g,"");if(m[3]==="K")q+=m[1]*v;else if(m[3]==="m")q+=m[1]*v/1000;else q+=m[1]*v*60/(F.gp)}
+else if(m=t.match(/連續 ?(\d+)K/))q+=+m[1];else if(m=t.match(/末 ?(\d+)K/))q+=+m[1]});return q}
+function vStats(){if(!isSet())return need();const t=today(),all=sum(PLAN),w=PLAN[curDay()].w,wk=sum(PLAN.filter(d=>d.w===w)),weeks=[...Array(11)].map((_,i)=>sum(PLAN.filter(d=>d.w===i+1)));
+const tile=(n,v,s)=>`<div class="card tile"><span class="mut">${n}</span><b>${v}</b><span class="mut">${s}</span></div>`;
+let h=`<h1>訓練統計</h1>${painNote()}<div class="grid">${tile(`本週（W${w}）完成率`,pct(wk.done,wk.due),`${wk.done}/${wk.due} 個應跑日`)}${tile("本週跑量",f1(wk.km)+" km",`目標 ${f1(wk.plan)} km`)}${tile("累計里程完成率",pct(all.km,all.dueKm),`已跑 ${f1(all.km)} km`)}${tile("距離比賽",Math.max(0,diff(S.race,t))+" 天",md(S.race))}</div>`;
+h+=`<div class="card"><h2>每週跑量：預計與實際</h2><p class="mut"><span class="key" style="--c:var(--rest)"></span>預計　<span class="key" style="--c:var(--s1)"></span>實際（km）</p>${bars(weeks.map((s,i)=>({plan:s.plan,km:s.km,tip:`W${i+1}：預計 ${f1(s.plan)}，實際 ${f1(s.km)} km，天數完成 ${pct(s.done,s.due)}`})),"每週跑量")}</div>`;
+const ad=PLAN.filter(d=>d.slot===aero),ef=series(ad,EF,v=>"效率 "+v.toFixed(2));
+h+=`<div class="card"><h2>有氧進步</h2>${chips("aero",[["EASY","有氧跑"],["LONG","長距離"],["REC","恢復跑"]],aero)}<p><b>${trend(ef.map(p=>p.y),1,"有氧效率")}</b></p>
+${line(ef,{label:"有氧效率（每次心跳前進公尺，越高越好）",fmt:v=>v.toFixed(2)})}${line(series(ad,lpace,v=>fp(v)+"/km"),{label:"平均配速（越上面越快）",fmt:fp,invert:true})}${line(series(ad,d=>num(log(d).hr),v=>Math.round(v)+" bpm"),{label:"平均心率",fmt:v=>Math.round(v),color:"var(--s2)"})}<p class="mut">天氣、坡度、睡眠會影響單次數字，請看數週走向。</p></div>`;
+const qd=PLAN.filter(d=>d.slot===qual&&d.code!=="W11-THU"),qe=series(qd,EF,v=>v.toFixed(2));
+h+=`<div class="card"><h2>品質課進步</h2>${chips("qual",[["TUE","週二間歇"],["THU","週四閾值／專項"]],qual)}<p><b>${trend(qe.map(p=>p.y),1,"同心率下的速度")}</b></p>
+${line(series(qd,d=>pace(log(d).pace),v=>fp(v)+"/km"),{label:"主課表配速（越上面越快）",fmt:fp,invert:true,color:`var(${qual==="TUE"?"--z5":"--z4"})`})}${line(series(qd,d=>num(log(d).hr),v=>Math.round(v)+" bpm"),{label:"主課表心率",fmt:v=>Math.round(v),color:"var(--s2)"})}<p class="mut">每週課表不同（組距、恢復週），比較時請一併看當天內容。</p></div>`;
+const run=PLAN.filter(d=>d.date<=t);
+h+=`<div class="card"><h2>恢復狀態</h2>${line(series(run,d=>num(log(d).sleep),v=>f1(v)+" 小時"),{label:"睡眠",fmt:f1})}${line(series(run,d=>num(log(d).rpe),v=>"RPE "+v),{label:"RPE 體感",fmt:f1,color:"var(--s2)"})}
+<h3>每週腿部狀態（取最嚴重）</h3><div class="scroll"><table><tr><th>部位</th>${weeks.map((_,i)=>`<th>${i+1}</th>`).join("")}</tr>${[["ham","腿後側"],["calf","小腿韌帶"],["hip","髖鼠蹊"]].map(([k,n])=>`<tr><td>${n}</td>${weeks.map((_,i)=>{const v=PLAN.filter(d=>d.w===i+1).map(d=>log(d)[k]);return`<td>${v.includes("痛")?"🔴痛":v.includes("緊")?"🟡緊":v.includes("正常")?"🟢":"·"}</td>`}).join("")}</tr>`).join("")}</table></div></div>`;
+h+=`<div class="card"><h2>每週總表與 80/20</h2><div class="scroll"><table><tr><th>週</th><th>完成天</th><th>km／目標</th><th>品質課</th><th>有氧心率</th><th>RPE</th><th>睡眠</th><th>計畫強度比</th></tr>${weeks.map((s,i)=>{const ds=PLAN.filter(d=>d.w===i+1),p=ds.filter(d=>d.slot!=="RACE").reduce((a,d)=>a+d.km,0),q=Math.round(qwork(ds)/p*100);return`<tr><td>W${i+1}</td><td>${s.done}/${s.due}</td><td>${f1(s.km)}／${f1(s.plan)}</td><td>${s.q}/2</td><td>${s.hr?Math.round(s.hr):"—"}</td><td>${f1(s.rpe)}</td><td>${f1(s.sleep)}</td><td>${100-q}/${q}</td></tr>`}).join("")}</table></div><p class="mut">強度比＝輕鬆／質量，按距離估算：主課表與長跑快速段算質量，暖身、慢跑恢復、收操算輕鬆；不含比賽。有氧心率只計週三、五、六、日的訓練，不含比賽。</p></div>`;
+return h}
+function vSet(){const z=[["Z1 恢復","--z1",`≤ ${hrv(139,F)}`],["Z2 有氧","--z2",`${hrv(140,F)}–${hrv(146,F)}`],["Z3 節奏","--z3",`${hrv(147,F)}–${hrv(154,F)}`],["Z4 閾值","--z4",`${hrv(155,F)}–${hrv(163,F)}`],["Z5 最大","--z5",`${hrv(164,F)}–${+S.maxhr}`]];
+const inp=(k,n,type="text",mode="text")=>`<label>${n}<input name="${k}" id="s-${k}" type="${type}" inputmode="${mode}" value="${esc(S[k])}"></label>`;
+return`<h1>我的設定與換算</h1><p class="mut">改成你的數據和目標，按「換算課表」。已填的訓練紀錄依日期保存，不會被刪除。</p>
+<form class="card" id="set"><h2>目前實力</h2><div class="grid">${inp("lthr","閾值心率 bpm","text","numeric")}${inp("ltPace","閾值配速（分:秒）")}${inp("maxhr","最大心率","text","numeric")}${inp("power","閾值功率 W（參考）","text","numeric")}${inp("weekly","目前週跑量 km","text","decimal")}${inp("long","最近最長跑 km","text","decimal")}<label class="wide">近期半馬成績（選填，例 1:40:00）<input name="curHalf" id="s-curHalf" value="${esc(S.curHalf)}"></label></div>
+<h3>目標</h3><div class="grid">${inp("goal","半馬目標（時:分:秒）")}${inp("race","比賽日期","date")}</div><p><button class="go">換算課表</button></p><p><button type="button" id="reset" style="width:100%">清除我的設定</button></p><p role="status">${esc(msg)}</p></form>
+${!isSet()?"":`<div class="card"><h2>換算結果</h2><p>比賽配速 <b>${fp(F.gp)}/km</b>・起跑日 <b>${md(PLAN[0].date)}</b></p>${warns().map(w=>`<p class="note">${esc(w)}</p>`).join("")}<table>${z.map(([n,c,v])=>`<tr><td><span class="key" style="--c:var(${c})"></span>${n}</td><td>${v} bpm</td></tr>`).join("")}</table><p class="mut">心率區間依閾值心率按比例推算，以手錶設定為準時可能略有差異。換算是規則推估，不等於教練排課；有傷病請先諮詢專業人員。</p></div>`}
+<div class="card"><h2>備份</h2><p class="mut">建議每週匯出一次。</p><div class="row"><button id="csv">匯出 CSV（Excel）</button><button id="bak">匯出備份檔</button></div><label>還原備份檔<input type="file" id="imp" accept=".json"></label><textarea id="out" rows="4" hidden readonly></textarea></div>`}
+function vHelp(){const sec=(a,b)=>`<div class="card"><h2>${a}</h2>${b}</div>`,c=t=>isSet()?esc(convPace(convHR(t,F),F)):"填好設定後顯示你的配速與心率";
+return`<h1>使用說明</h1>`+sec("每天怎麼用",`<p>① 打開「今日」，看配速、心率、補給。<br>② 跑完填公里、配速、心率、RPE、睡眠。<br>③ 按「儲存紀錄」，看到「已儲存」才算完成。<br>④ 補填或修改：用「前一天」或到「課表」點日期。</p><p class="mut">配速可直接打 425，代表 4:25。請固定用同一個瀏覽器開啟（不要用 LINE 內建瀏覽器），也可以加到主畫面。</p>`)+
+sec("填寫規則",`<p><b>週二間歇、週四閾值</b>：公里填整趟，配速與心率填主課表平均。<br><b>其他天</b>：全部填整趟數據。</p>`)+
+sec("什麼時候看統計",`<p>建議每週日晚上檢討一次：完成率、有氧效率、品質課、睡眠與腿部狀態。</p>`)+
+sec("顏色代表",`<p>${Object.keys(KIND).filter(k=>k!=="STR").map(tag).join(" ")}</p>`)+
+sec("訓練中補給",`<p><b>週二、週四（10–13K）</b>：組間小口補水；專項週可試 1 包能量膠。<br><b>長距離 14–19K</b>：35–45 分鐘第 1 包膠；18–19K 可在 75 分鐘視體感補第 2 包和電解質膠囊。<br><b>長距離 20–24K</b>：每 30–35 分鐘 1 包膠，膠囊分開補（約每小時 600mg 鈉）。</p>`)+
+sec("比賽日",`<p>${c("前5K 4:30–4:33｜中段 4:28–4:30｜末5K 4:24–4:27")}<br>${c("前段心率 155–158；末段 160–163")}<br>7K、14K 各 1 包能量膠配白開水，視出汗分開補 1–2 顆電解質膠囊。每 2.5–3K 水站喝 1–2 口。</p>`)+
+sec("安全提醒",`<p>組間慢跑恢復與第 4、8 週恢復週不可省略。膝蓋、小腿或腿後側出現代償疼痛時，優先降速或休息。</p>`)+
+sec("給其他使用者",`<p>到「設定」改成自己的閾值數據、週跑量和目標。紀錄只存在你自己這台裝置的瀏覽器，不會上傳或同步。清除瀏覽資料會一併刪除，請每週匯出備份。</p>`)}
+const VIEWS={today:["今日",vToday],plan:["課表",vPlan],stats:["統計",vStats],set:["設定",vSet],help:["說明",vHelp]};
+function render(){build();$("#nav").innerHTML=Object.entries(VIEWS).map(([k,[n]])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':""}>${n}</button>`).join("");
+if(sel==null)sel=curDay();$("#app").innerHTML=(syncNote?`<div class="note">${esc(syncNote)}</div>`:"")+VIEWS[tab][1]();dirty=false}
+/* ---------- storage ---------- */
+const LS="hm-log-v1";
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({S,L}));return true}catch(e){return false}}
+async function put(id,data){if(col){await col.doc(id).set(data);return}if(!saveLocal())throw 1}
+async function boot(){build();
+try{const c=window.claude;if(c){const [d,u,w]=await Promise.all([c.use("db"),c.use("user"),c.use("downloads")]);dl=w;const id=u&&await u.id();if(d&&id&&(await u.can("data.write"))!==false){db=d;col=d.collection("data/users/"+id)}}}catch(e){}
+if(!col){try{const j=JSON.parse(localStorage.getItem(LS)||"{}");S={...DEF,...j.S};L=j.L||{}}catch(e){}syncNote="紀錄只存在這台裝置的瀏覽器，請定期到「設定」匯出備份。";ready=true;render();return}
+const timer=setTimeout(()=>{syncNote="暫時讀不到雲端資料，請確認網路。";if(!dirty)render()},10000);
+col.onSnapshot(q=>{const nl={};let ns={...DEF};q.docs.forEach(x=>{const v=x.data();if(x.id==="settings")ns={...DEF,...v};else if(x.id.startsWith("log-"))nl[x.id.slice(4)]={...v}});L=nl;S=ns;
+if(!q.metadata.fromCache){clearTimeout(timer);syncNote=""}const first=!ready;ready=true;if(first||(!dirty&&!$("#app").contains(document.activeElement?.closest?.("form")||null)))render()},
+e=>{clearTimeout(timer);syncNote="雲端同步中斷，請重新開啟頁面。";ready=true;render()});
+render()}
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{const tip=e.target.closest?.("[data-tip]");if(tip){tip.closest("svg").nextElementSibling.textContent=tip.dataset.tip;return}
+const b=e.target.closest("button");if(!b)return;
+if(b.dataset.go!=null){sel=+b.dataset.go;msg="";if(b.dataset.tab)tab=b.dataset.tab;render();scrollTo(0,0)}
+else if(b.dataset.tab){tab=b.dataset.tab;msg="";if(tab==="today")sel=curDay();render();scrollTo(0,0)}
+else if(b.dataset.aero){aero=b.dataset.aero;render()}else if(b.dataset.qual){qual=b.dataset.qual;render()}
+else if(b.id==="reset"){S={...DEF};try{await put("settings",S);msg="已清除設定，訓練紀錄保留"}catch(x){msg="儲存失敗，請稍後再試"}render()}
+else if(b.id==="csv"){const keys=["status","km","min","pace","hr","max","load","rpe","sleep","ham","calf","hip","temp","note"];
+const cell=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+const rows=[["週次","日期","課表","預計公里","完成狀態","實際公里","分鐘","配速","平均心率","最高心率","訓練負荷","RPE","睡眠","腿後側","小腿韌帶","髖鼠蹊","氣溫","備註"],...PLAN.map(d=>[d.w,d.date,d.text,d.km,...keys.map(k=>log(d)[k])])];
+save("訓練紀錄.csv","\ufeff"+rows.map(r=>r.map(cell).join(",")).join("\r\n"))}
+else if(b.id==="bak")save("訓練備份.json",JSON.stringify({S,L}))});
+async function save(filename,data){try{if(dl){await dl.save({filename,data});return}else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return}}catch(e){if(e.code==="declined")return}const o=$("#out");o.hidden=false;o.value=data;o.select()}
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset?.w&&d.open)openW=+d.dataset.w},true);
+document.addEventListener("input",e=>{if(e.target.closest("form"))dirty=true});
+document.addEventListener("change",async e=>{if(e.target.id!=="imp"||!e.target.files[0])return;
+try{const j=JSON.parse(await e.target.files[0].text());const items=Object.entries(j.L||{}).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==="object");
+for(const [k,v] of items){L[k]=v;await put("log-"+k,v)}if(j.S){S={...DEF,...j.S};await put("settings",S)}msg=`已還原 ${items.length} 天紀錄`}catch(x){msg="還原失敗：請確認是本頁匯出的備份檔"}render()});
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,data=Object.fromEntries(new FormData(f));const btn=f.querySelector(".go");
+if(f.id==="set"){if(!(+data.lthr>100&&+data.lthr<220)||!pace(data.ltPace)||!hms(data.goal)||!data.race||!(data.weekly!==""&&+data.weekly>=0)||!(+data.maxhr>+data.lthr)){msg="請檢查：閾值心率、閾值配速（如 4:29）、目標（如 1:34:59）、比賽日期，目前週跑量，且最大心率需大於閾值心率。"}
+else{btn.disabled=true;S={...S,...data};try{await put("settings",S);msg="已換算並儲存"}catch(x){msg="儲存失敗，請確認網路後再按一次"}}render();return}
+if(data.pace&&!pace(data.pace)){$("#msg").textContent="配速格式請填 4:25 或 425";return}if(data.pace)data.pace=fp(pace(data.pace));
+if(col&&!ready){$("#msg").textContent="雲端資料讀取中，請幾秒後再按一次。";return}const date=PLAN[sel].date;btn.disabled=true;$("#msg").textContent="儲存中…";const old=L[date];L[date]=data;
+try{await put("log-"+date,data);msg="✅ 已儲存 "+md(date);render()}catch(x){if(old)L[date]=old;else delete L[date];btn.disabled=false;$("#msg").textContent="儲存失敗，資料還在畫面上，請確認網路後再按一次。"}});
+boot();
+</script>
+
+</body></html>
